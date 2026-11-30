@@ -1,0 +1,1082 @@
+/**
+ * ============================================================================
+ * JETGATE: Central de Control Operativo para Aeródromos y Hangares Privados
+ * Estilos Principales - Modern Aviation Command Center Theme
+ * ============================================================================
+ */
+
+:root {
+    /* Paleta Oficial JetGate */
+    --jet-navy: #0B192C;
+    --jet-navy-deep: #050C16;
+    --jet-navy-surface: #12243A;
+    --jet-navy-border: #1E3653;
+    
+    --jet-cyan: #00B4D8;
+    --jet-cyan-hover: #0096C7;
+    --jet-cyan-subtle: rgba(0, 180, 216, 0.12);
+    --jet-cyan-glow: rgba(0, 180, 216, 0.35);
+
+    --jet-amber: #FF9F1C;
+    --jet-amber-subtle: rgba(255, 159, 28, 0.12);
+    --jet-amber-glow: rgba(255, 159, 28, 0.35);
+
+    --jet-emerald: #10B981;
+    --jet-emerald-subtle: rgba(16, 185, 129, 0.12);
+    --jet-emerald-glow: rgba(16, 185, 129, 0.35);
+
+    --jet-crimson: #EF4444;
+    --jet-crimson-subtle: rgba(239, 68, 68, 0.12);
+
+    --jet-purple: #8B5CF6;
+    --jet-purple-subtle: rgba(139, 92, 246, 0.12);
+
+    --jet-bg: #F4F7FE;
+    --jet-card-bg: #FFFFFF;
+    --jet-card-border: #E2E8F0;
+    --jet-card-shadow: 0 4px 20px -2px rgba(11, 25, 44, 0.06), 0 2px 6px -1px rgba(11, 25, 44, 0.04);
+    --jet-card-shadow-hover: 0 12px 28px -4px rgba(11, 25, 44, 0.12), 0 4px 10px -2px rgba(11, 25, 44, 0.08);
+
+    --jet-text-main: #0F172A;
+    --jet-text-muted: #64748B;
+    --jet-text-light: #94A3B8;
+
+    --sidebar-width: 275px;
+    --navbar-height: 70px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Reset y Base */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--jet-bg);
+    color: var(--jet-text-main);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Tipografía Mono para Aeronáutica */
+.font-mono,
+.aviation-code,
+.matricula-badge,
+.ppr-badge {
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+}
+
+/* Layout General */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* SIDEBAR */
+.app-sidebar {
+    width: var(--sidebar-width);
+    background: linear-gradient(180deg, var(--jet-navy) 0%, var(--jet-navy-deep) 100%);
+    color: #FFFFFF;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-brand {
+    height: var(--navbar-height);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-brand .brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--jet-cyan) 0%, #0077B6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 20px;
+    box-shadow: 0 0 15px var(--jet-cyan-glow);
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.brand-text h1 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: 0.06em;
+    color: #FFFFFF;
+    line-height: 1.1;
+}
+
+.brand-text span {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--jet-cyan);
+    display: block;
+}
+
+.sidebar-nav-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 12px;
+}
+
+.sidebar-nav-container::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar-nav-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+
+.nav-category {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--jet-text-light);
+    padding: 14px 12px 6px 12px;
+    opacity: 0.7;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    color: #CBD5E1;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.sidebar-link i {
+    font-size: 1.15rem;
+    margin-right: 12px;
+    width: 22px;
+    text-align: center;
+    color: #94A3B8;
+    transition: all 0.2s ease;
+}
+
+.sidebar-link:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.sidebar-link:hover i {
+    color: var(--jet-cyan);
+    transform: scale(1.1);
+}
+
+.sidebar-link.active {
+    color: #FFFFFF;
+    background: linear-gradient(90deg, rgba(0, 180, 216, 0.22) 0%, rgba(0, 180, 216, 0.05) 100%);
+    border-left: 3px solid var(--jet-cyan);
+    font-weight: 600;
+}
+
+.sidebar-link.active i {
+    color: var(--jet-cyan);
+}
+
+.sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.radar-status-box {
+    background: var(--jet-navy-surface);
+    border: 1px solid var(--jet-navy-border);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* APP MAIN CONTENT */
+.app-main {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: margin-left 0.3s ease;
+}
+
+/* TOP NAVBAR */
+.app-navbar {
+    height: var(--navbar-height);
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--jet-card-border);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.sidebar-toggle-btn {
+    border: none;
+    background: transparent;
+    color: var(--jet-navy);
+    font-size: 1.5rem;
+    padding: 6px;
+    border-radius: 8px;
+    display: none;
+    cursor: pointer;
+}
+
+.sidebar-toggle-btn:hover {
+    background: var(--jet-bg);
+}
+
+/* Telemetría y UTC Live en Navbar */
+.telemetry-chip {
+    background: #F8FAFC;
+    border: 1px solid var(--jet-card-border);
+    padding: 6px 14px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.telemetry-chip.utc-clock {
+    background: var(--jet-navy);
+    color: #FFFFFF;
+    border-color: var(--jet-navy-border);
+    box-shadow: 0 2px 8px rgba(11, 25, 44, 0.2);
+}
+
+.telemetry-chip.utc-clock i {
+    color: var(--jet-cyan);
+}
+
+.telemetry-chip.metar-chip {
+    background: var(--jet-emerald-subtle);
+    color: #065F46;
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* BODY CONTENT CONTAINER */
+.content-body {
+    padding: 28px;
+    flex: 1;
+}
+
+/* TARJETAS MODERNAS AERONÁUTICAS */
+.jet-card {
+    background: var(--jet-card-bg);
+    border: 1px solid var(--jet-card-border);
+    border-radius: 14px;
+    box-shadow: var(--jet-card-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.jet-card:hover {
+    box-shadow: var(--jet-card-shadow-hover);
+}
+
+.jet-card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--jet-card-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFFFFF;
+}
+
+.jet-card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--jet-navy);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.jet-card-body {
+    padding: 20px;
+}
+
+/* KPI CARDS (VIBRANTES Y COLORIDAS) */
+.kpi-card {
+    position: relative;
+    padding: 22px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--jet-card-border);
+    box-shadow: var(--jet-card-shadow);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--jet-card-shadow-hover);
+}
+
+.kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+}
+
+.kpi-card.cyan::before { background: var(--jet-cyan); }
+.kpi-card.amber::before { background: var(--jet-amber); }
+.kpi-card.emerald::before { background: var(--jet-emerald); }
+.kpi-card.purple::before { background: var(--jet-purple); }
+
+.kpi-icon-wrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.kpi-card.cyan .kpi-icon-wrap {
+    background: var(--jet-cyan-subtle);
+    color: var(--jet-cyan);
+}
+
+.kpi-card.amber .kpi-icon-wrap {
+    background: var(--jet-amber-subtle);
+    color: var(--jet-amber);
+}
+
+.kpi-card.emerald .kpi-icon-wrap {
+    background: var(--jet-emerald-subtle);
+    color: var(--jet-emerald);
+}
+
+.kpi-card.purple .kpi-icon-wrap {
+    background: var(--jet-purple-subtle);
+    color: var(--jet-purple);
+}
+
+.kpi-value {
+    font-size: 1.95rem;
+    font-weight: 800;
+    color: var(--jet-navy);
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.kpi-label {
+    font-size: 0.82rem;
+    color: var(--jet-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+}
+
+.kpi-subtitle {
+    font-size: 0.78rem;
+    color: var(--jet-text-light);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* PULSE LIVE DOTS */
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+}
+
+.pulse-dot.emerald {
+    background-color: var(--jet-emerald);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: pulse-emerald 2s infinite;
+}
+
+.pulse-dot.cyan {
+    background-color: var(--jet-cyan);
+    box-shadow: 0 0 0 0 rgba(0, 180, 216, 0.7);
+    animation: pulse-cyan 2s infinite;
+}
+
+.pulse-dot.amber {
+    background-color: var(--jet-amber);
+    box-shadow: 0 0 0 0 rgba(255, 159, 28, 0.7);
+    animation: pulse-amber 2s infinite;
+}
+
+@keyframes pulse-emerald {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes pulse-cyan {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 180, 216, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(0, 180, 216, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 180, 216, 0); }
+}
+
+@keyframes pulse-amber {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 159, 28, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(255, 159, 28, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 159, 28, 0); }
+}
+
+/* TABLAS OPERATIVAS MODERNAS */
+.table-aviation {
+    width: 100%;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table-aviation thead th {
+    background: #F8FAFC;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--jet-text-muted);
+    border-bottom: 1px solid var(--jet-card-border);
+    padding: 12px 16px;
+    white-space: nowrap;
+}
+
+.table-aviation tbody td {
+    padding: 14px 16px;
+    font-size: 0.88rem;
+    color: var(--jet-text-main);
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.table-aviation tbody tr:hover {
+    background-color: #F8FAFC;
+}
+
+/* BADGES AERONÁUTICOS */
+.status-pill {
+    padding: 4px 10px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-pill.pill-rampa {
+    background: var(--jet-cyan-subtle);
+    color: #0077B6;
+    border: 1px solid rgba(0, 180, 216, 0.3);
+}
+
+.status-pill.pill-vuelo {
+    background: rgba(14, 165, 233, 0.12);
+    color: #0284C7;
+    border: 1px solid rgba(14, 165, 233, 0.3);
+}
+
+.status-pill.pill-hangar {
+    background: var(--jet-purple-subtle);
+    color: #7C3AED;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.status-pill.pill-disponible {
+    background: var(--jet-emerald-subtle);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-pill.pill-alerta {
+    background: var(--jet-amber-subtle);
+    color: #B45309;
+    border: 1px solid rgba(255, 159, 28, 0.3);
+}
+
+.status-pill.pill-critico {
+    background: var(--jet-crimson-subtle);
+    color: #B91C1C;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.matricula-tag {
+    background: #0B192C;
+    color: #00B4D8;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: inline-block;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* BOTONES DE COMANDO */
+.btn-jet-cyan {
+    background: var(--jet-cyan);
+    color: #FFFFFF;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    transition: all 0.2s ease;
+}
+
+.btn-jet-cyan:hover {
+    background: var(--jet-cyan-hover);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px var(--jet-cyan-glow);
+}
+
+.btn-jet-outline {
+    background: transparent;
+    border: 1px solid var(--jet-card-border);
+    color: var(--jet-navy);
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 8px 16px;
+    transition: all 0.2s ease;
+}
+
+.btn-jet-outline:hover {
+    background: #F1F5F9;
+    color: var(--jet-navy);
+}
+
+/* FOOTER */
+.app-footer {
+    background: #FFFFFF;
+    border-top: 1px solid var(--jet-card-border);
+    padding: 16px 28px;
+    font-size: 0.82rem;
+    color: var(--jet-text-muted);
+}
+
+/* OVERLAY PARA MOVIL */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(11, 25, 44, 0.6);
+    backdrop-filter: blur(3px);
+    z-index: 1030;
+    display: none;
+}
+
+/* RESPONSIVE DESIGN (MOBILE FIRST ADAPTATION) */
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .app-sidebar.show {
+        transform: translateX(0);
+    }
+
+    .app-main {
+        margin-left: 0;
+    }
+
+    .sidebar-toggle-btn {
+        display: block;
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+    }
+
+    .content-body {
+        padding: 16px;
+    }
+
+    .app-navbar {
+        padding: 0 16px;
+    }
+
+    .metar-chip {
+        display: none !important;
+    }
+}
+
+
+/* ============================================================================
+ * JETGATE: Estilos Adicionales — Módulos 1 & 2 (Operaciones y Hangares)
+ * ============================================================================ */
+
+/* ---- MAPA SVG DE RAMPA ---- */
+.ramp-map-container {
+    background: #0B192C;
+    border-radius: 14px;
+    overflow: hidden;
+    padding: 0;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(11, 25, 44, 0.4);
+    border: 1px solid #1E3653;
+}
+
+.ramp-map-container svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ramp-slot {
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+.ramp-slot:hover {
+    filter: brightness(1.2);
+}
+
+.ramp-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #12243A;
+    border-top: 1px solid #1E3653;
+}
+
+.ramp-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #CBD5E1;
+}
+
+.ramp-legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+/* ---- PLANO SVG HANGARES ---- */
+.hangar-map-container {
+    background: #F1F5F9;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 20px rgba(11, 25, 44, 0.06);
+}
+
+.hangar-map-container svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ---- CALCULADORA GEOMÉTRICA ---- */
+.compat-meter-row {
+    margin-bottom: 14px;
+}
+
+.compat-meter-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #0F172A;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.compat-meter-label .compat-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+}
+
+.compat-bar-track {
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.compat-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+}
+
+.compat-bar-fill.ok     { background: #10B981; }
+.compat-bar-fill.warn   { background: #FF9F1C; }
+.compat-bar-fill.danger { background: #EF4444; }
+.compat-bar-fill.over   { width: 100% !important; background: #EF4444; box-shadow: 0 0 8px rgba(239, 68, 68, 0.6); }
+
+.compat-result-banner {
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    letter-spacing: -0.01em;
+}
+
+.compat-result-banner.compatible {
+    background: rgba(16, 185, 129, 0.12);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.compat-result-banner.incompatible {
+    background: rgba(239, 68, 68, 0.1);
+    color: #B91C1C;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* ---- TABLA DE TOWING ---- */
+.towing-estado-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.03em;
+}
+
+.towing-pendiente   { background: rgba(14, 165, 233, 0.12); color: #0284C7; border: 1px solid rgba(14, 165, 233, 0.3); }
+.towing-en-proceso  { background: rgba(255, 159, 28, 0.15); color: #B45309; border: 1px solid rgba(255, 159, 28, 0.4); animation: pulse-amber-soft 2s infinite; }
+.towing-completada  { background: rgba(16, 185, 129, 0.12); color: #047857; border: 1px solid rgba(16, 185, 129, 0.3); }
+.towing-cancelada   { background: rgba(239, 68, 68, 0.08); color: #B91C1C; border: 1px solid rgba(239, 68, 68, 0.2); text-decoration: line-through; opacity: 0.75; }
+
+@keyframes pulse-amber-soft {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 159, 28, 0); }
+    50% { box-shadow: 0 0 0 4px rgba(255, 159, 28, 0.2); }
+}
+
+/* ---- TABLA CONTRATOS ---- */
+.dias-badge {
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.dias-ok     { background: rgba(16, 185, 129, 0.1); color: #047857; border: 1px solid rgba(16, 185, 129, 0.3); }
+.dias-pronto { background: rgba(255, 159, 28, 0.1); color: #B45309; border: 1px solid rgba(255, 159, 28, 0.3); }
+.dias-vence  { background: rgba(239, 68, 68, 0.1); color: #B91C1C; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+/* ---- BADGES DE ESTADO DE VUELO ---- */
+.vuelo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.vuelo-PROGRAMADO  { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+.vuelo-EN_VUELO    { background: rgba(0, 180, 216, 0.12); color: #0077B6; border: 1px solid rgba(0, 180, 216, 0.4); animation: pulse-cyan-soft 1.8s infinite; }
+.vuelo-EN_RAMPA    { background: rgba(16, 185, 129, 0.12); color: #047857; border: 1px solid rgba(16, 185, 129, 0.3); }
+.vuelo-EN_HANGAR   { background: rgba(139, 92, 246, 0.12); color: #6D28D9; border: 1px solid rgba(139, 92, 246, 0.3); }
+.vuelo-DESPEGADO   { background: #F8FAFC; color: #64748B; border: 1px solid #CBD5E1; }
+.vuelo-CANCELADO   { background: rgba(239, 68, 68, 0.08); color: #B91C1C; border: 1px solid rgba(239, 68, 68, 0.2); text-decoration: line-through; }
+.vuelo-ESCALA_TECNICA { background: rgba(255, 159, 28, 0.1); color: #B45309; border: 1px solid rgba(255, 159, 28, 0.3); }
+
+@keyframes pulse-cyan-soft {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0, 180, 216, 0); }
+    50% { box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.2); }
+}
+
+/* ---- EDICIÓN INLINE DE TIEMPOS ---- */
+.inline-time-cell {
+    cursor: text;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #64748B;
+    transition: background 0.15s;
+}
+
+.inline-time-cell:hover {
+    background: #EFF6FF;
+    color: #1D4ED8;
+}
+
+.inline-time-cell.editing {
+    background: #EFF6FF;
+    outline: 2px solid #00B4D8;
+}
+
+.inline-time-input {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #1D4ED8;
+    width: 160px;
+}
+
+/* ---- TOAST NOTIFICATIONS CUSTOM ---- */
+.jet-toast-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.jet-toast {
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(11, 25, 44, 0.15);
+    min-width: 280px;
+    max-width: 360px;
+    animation: slideInRight 0.3s ease;
+    border-left: 4px solid;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.jet-toast.success { border-color: #10B981; }
+.jet-toast.error   { border-color: #EF4444; }
+.jet-toast.info    { border-color: #00B4D8; }
+.jet-toast.warning { border-color: #FF9F1C; }
+
+.jet-toast.success .jet-toast-icon { color: #10B981; }
+.jet-toast.error   .jet-toast-icon { color: #EF4444; }
+.jet-toast.info    .jet-toast-icon { color: #00B4D8; }
+.jet-toast.warning .jet-toast-icon { color: #FF9F1C; }
+
+.jet-toast-icon { font-size: 1.1rem; flex-shrink: 0; }
+.jet-toast-msg  { flex: 1; color: #0F172A; }
+.jet-toast-close { cursor: pointer; color: #94A3B8; font-size: 1rem; flex-shrink: 0; }
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+    from { opacity: 1; transform: translateX(0); }
+    to   { opacity: 0; transform: translateX(30px); }
+}
+
+/* ---- SPINNER OVERLAY DE SECCIÓN ---- */
+.section-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: #64748B;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+/* ---- INDICADOR LIVE REFRESH ---- */
+.live-refresh-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #047857;
+}
+
+/* ---- FICHA PPR PENDIENTE ---- */
+.ppr-pending-row td {
+    background: rgba(14, 165, 233, 0.03);
+}
+
+.ppr-pending-row:hover td {
+    background: rgba(14, 165, 233, 0.06);
+}
+
+/* ---- ROUTE ARROW ---- */
+.route-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.route-arrow .arrow-icon {
+    color: #00B4D8;
+    font-size: 0.75rem;
+}
+
+/* ---- MODAL ESTILO JETGATE ---- */
+.modal-content {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(11, 25, 44, 0.25);
+}
+
+.modal-header {
+    background: #0B192C;
+    color: #FFFFFF;
+    border-radius: 14px 14px 0 0;
+    border-bottom: none;
+    padding: 18px 24px;
+}
+
+.modal-header .modal-title {
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+    opacity: 0.7;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    border-radius: 0 0 14px 14px;
+}
+
+.form-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 5px;
+}
+
+.form-control, .form-select {
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: #0F172A;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #00B4D8;
+    box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.15);
+}
+
+.form-section-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94A3B8;
+    padding: 10px 0 6px 0;
+    border-bottom: 1px solid #F1F5F9;
+    margin-bottom: 12px;
+}
+
+/* ---- CONTADOR KPI MINIATURA ---- */
+.mini-kpi {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #0F172A;
+}
+
+.mini-kpi i {
+    font-size: 1rem;
+}
+
+/* ---- RESPONSIVE AJUSTES MOD 1 & 2 ---- */
+@media (max-width: 767.98px) {
+    .ramp-map-container svg {
+        min-height: 200px;
+    }
+
+    .compat-result-banner {
+        font-size: 0.95rem;
+    }
+
+    .jet-toast {
+        min-width: 240px;
+    }
+}
